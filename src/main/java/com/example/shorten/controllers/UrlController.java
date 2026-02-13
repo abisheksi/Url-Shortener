@@ -1,11 +1,10 @@
 package com.example.shorten.controllers;
 
+import com.example.shorten.models.UrlDto;
 import com.example.shorten.services.UrlService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
@@ -22,6 +21,8 @@ public class UrlController {
     public ResponseEntity<Void> findUrl(@PathVariable String lookupKey) {
         String urlValue = urlService.findUrl(lookupKey);
 
+
+
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create(urlValue));
 
@@ -29,5 +30,10 @@ public class UrlController {
                 .ok()
                 .headers(headers)
                 .build();
+    }
+
+    @PostMapping("/shorten")
+    public void addUrl(@RequestBody UrlDto urlDto) {
+        urlService.addUrl(urlDto.getUrlValue());
     }
 }

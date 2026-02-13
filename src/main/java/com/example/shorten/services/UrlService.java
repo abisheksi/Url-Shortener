@@ -14,11 +14,16 @@ public class UrlService {
     }
 
     public String findUrl(String lookupKey) {
-        return urlRepo.findUrlByLookupKey(lookupKey).getUrlValue();
+        return urlRepo.findByLookupKey(lookupKey).getUrlValue();
     }
 
     public void addUrl(String urlValue){
-        // Generate a unique base64 code and map to url
+
+        Url url =  new Url();
+        url.setUrlValue(urlValue);
+        url.setLookupKey("abc");
+
+        urlRepo.save(url);
     }
 
 }

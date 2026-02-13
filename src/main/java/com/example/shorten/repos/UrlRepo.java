@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UrlRepo extends JpaRepository<Url, String> {
 
-    Url findUrlByLookupKey(String lookupKey);
+    Url findByLookupKey(String lookupKey);
 }
