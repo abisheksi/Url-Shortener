@@ -1,5 +1,6 @@
 package com.example.shorten.services;
 
+import com.example.shorten.exceptions.UrlNotFoundException;
 import com.example.shorten.models.Url;
 import com.example.shorten.repos.UrlRepo;
 import com.example.shorten.utils.Base62Encoder;
@@ -14,8 +15,14 @@ public class UrlService {
         this.urlRepo = urlRepo;
     }
 
+    //Find url in DB
     public String findUrl(String lookupKey) {
-        String urlValue = urlRepo.findByLookupKey(lookupKey).getUrlValue();
+
+        Url url = urlRepo.findByLookupKey(lookupKey)
+                .orElseThrow(UrlNotFoundException::new);
+
+        String urlValue = url.getUrlValue();
+
 
         if (!urlValue.startsWith("http://") && !urlValue.startsWith("https://")) {
             urlValue = "https://" + urlValue;
