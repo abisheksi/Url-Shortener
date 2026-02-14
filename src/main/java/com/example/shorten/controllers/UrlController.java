@@ -3,6 +3,7 @@ package com.example.shorten.controllers;
 import com.example.shorten.models.UrlDto;
 import com.example.shorten.services.UrlService;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,12 +23,11 @@ public class UrlController {
         String urlValue = urlService.findUrl(lookupKey);
 
 
-
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create(urlValue));
 
         return ResponseEntity
-                .ok()
+                .status(HttpStatus.FOUND)
                 .headers(headers)
                 .build();
     }

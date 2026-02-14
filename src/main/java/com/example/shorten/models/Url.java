@@ -1,15 +1,17 @@
 package com.example.shorten.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
 @Table(name = "UrlMapping")
 public class Url {
+
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long urlId;
+
     private String lookupKey;
     private String urlValue;
 }
